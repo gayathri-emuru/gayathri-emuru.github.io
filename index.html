@@ -924,6 +924,42 @@ section{padding:100px 0;position:relative}
 .contact-action .ca-arrow{color:rgba(255,255,255,.38);transition:all .25s}
 .contact-action:hover .ca-arrow{color:#93C5FD;transform:translateX(4px)}
 
+
+/* ────── CONTACT FORM ────── */
+.contact-form{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:24px;padding:24px;margin-bottom:26px;
+  box-shadow:0 30px 70px rgba(0,0,0,.22);
+}
+.contact-form .full{grid-column:1/-1}
+.contact-form label{
+  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:800;margin-bottom:7px;
+}
+.contact-form input,.contact-form select,.contact-form textarea{
+  width:100%;font-family:var(--sans);font-size:15px;color:#fff;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);border-radius:12px;
+  padding:12px 14px;outline:none;transition:border-color .2s,background .2s;
+}
+.contact-form select option{color:#0B1220}
+.contact-form textarea{min-height:120px;resize:vertical;line-height:1.55}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,255,255,.35)}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#93C5FD;background:rgba(255,255,255,.10)}
+.contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact-form .btn-primary{padding:14px 20px;font-size:14px;border-radius:14px}
+.contact-form .btn-primary[disabled]{opacity:.6;cursor:wait;transform:none}
+.form-status{font-size:14px;color:rgba(255,255,255,.75);min-height:20px}
+.form-status.ok{color:#86EFAC}
+.form-status.err{color:#FCA5A5}
+.form-status a{color:#93C5FD;text-decoration:underline}
+.contact-email-sm{font-family:var(--mono);font-size:12.5px;color:rgba(255,255,255,.6)}
+.contact-email-sm a{color:#93C5FD;border-bottom:1px solid rgba(147,197,253,.4)}
+@media (max-width:560px){.contact-form{grid-template-columns:1fr;padding:18px}}
+
 /* ────── FOOTER ────── */
 footer{
   padding:30px 0;background:#0B1220;color:rgba(255,255,255,.46);
@@ -1396,12 +1432,9 @@ section[style*="background:var(--bg-2)"]{
             <p class="exp-co">Nagarro</p>
             <p class="exp-tags">Fintech · XGBoost · MLOps · AWS SageMaker · Power BI</p>
             <ul class="exp-bullets">
-              <li>Built an <strong>XGBoost stock-risk classification model</strong> on DVM (Durability, Valuation, Momentum), market, and stock data from REST APIs for B2B stockbroker clients, achieving <strong>92% precision</strong> and cutting false-positive risk alerts by <strong>31%</strong>.</li>
+              <li>Built an <strong>XGBoost stock-risk classification model</strong> on DVM (Durability, Valuation, Momentum), market, and stock data from REST APIs for B2B stockbroker clients, achieving <strong>92% precision</strong> and cutting false-positive risk alerts by <strong>31%</strong> for faster high-risk stock prioritization.</li>
               <li>Productionized the risk-scoring pipeline on <strong>AWS SageMaker</strong> using Docker, CI/CD, CloudWatch monitoring, and drift-triggered retraining, delivering risk scores to client-facing trading dashboards.</li>
-              <li>Developed <strong>Power BI portfolio analytics</strong> with monthly/yearly performance trends and K-Means clustering to segment stocks by risk/reward profiles, supporting a paid subscriber tier tied to a <strong>39% increase</strong> in monthly active users.</li>
-              <li>Developed <strong>186 REST APIs</strong> handling <strong>700M monthly hits</strong> for 18 large B2B stockbroker clients.</li>
-              <li>Deployed YOLOv3 + OCR pipeline to digitise handwritten purchase orders at <strong>92% accuracy</strong>, with Docker-based deployment.</li>
-              <li>Designed payments module for <strong>Africell Angola</strong> — 30% faster transactions, 99.9% accuracy for <strong>10M users</strong>.</li>
+              <li>Developed <strong>Power BI portfolio analytics</strong> with monthly/yearly performance trends and K-Means clustering to segment stocks by risk/reward profiles; supported a paid subscriber tier associated with a <strong>39% increase</strong> in monthly active users.</li>
             </ul>
           </div>
         </div>
@@ -1517,7 +1550,7 @@ section[style*="background:var(--bg-2)"]{
         <span class="num">№ 04 — Toolkit</span>
         <h2>Tools of the <em>trade.</em></h2>
       </div>
-      <p class="meta">From notebook to production — across LLM engineering, data science, and the AWS ML engineering stack.</p>
+      <p class="meta">LLM engineering, machine learning, and the AWS stack I use to take models from notebook to production.</p>
     </div>
 
     <div class="skills-grid">
@@ -1527,65 +1560,44 @@ section[style*="background:var(--bg-2)"]{
           <span class="skill-num">i</span>
         </div>
         <div class="skill-tags">
-          <span>LLMs</span><span>RAG</span><span>LangGraph</span><span>LangChain</span>
-          <span>MCP</span><span>Multi-agent systems</span><span>Semantic search</span>
-          <span>Embeddings</span><span>FAISS</span><span>BM25</span>
-          <span>Reciprocal Rank Fusion</span><span>Reranking</span><span>Query rewriting</span>
-          <span>LLM evaluation</span><span>LLM-as-judge</span><span>AI guardrails</span>
-        </div>
-      </div>
-
-      <div class="skill-card rv">
-        <div class="skill-card-head">
-          <h3>Languages &amp; core</h3>
-          <span class="skill-num">ii</span>
-        </div>
-        <div class="skill-tags">
-          <span>Python</span><span>SQL</span><span>R</span><span>C</span>
-          <span>Bash</span><span>Linux</span><span>Git</span><span>GitHub Actions</span>
+          <span>LLMs</span><span>RAG</span><span>LangGraph</span><span>LangChain</span><span>MCP</span>
+          <span>Multi-Agent Systems</span><span>Semantic Search</span><span>Embeddings</span><span>FAISS</span><span>BM25</span>
+          <span>Reciprocal Rank Fusion (RRF)</span><span>Reranking</span><span>Query Rewriting</span><span>LLM Evaluation (LLM-as-Judge)</span><span>AI Guardrails</span>
         </div>
       </div>
 
       <div class="skill-card rv d1">
         <div class="skill-card-head">
-          <h3>Machine learning &amp; deep learning</h3>
-          <span class="skill-num">iii</span>
+          <h3>Programming &amp; data engineering</h3>
+          <span class="skill-num">ii</span>
         </div>
         <div class="skill-tags">
-          <span>Scikit-Learn</span><span>XGBoost</span><span>LightGBM</span>
-          <span>TensorFlow</span><span>PyTorch</span><span>NLP</span>
-          <span>Computer vision</span><span>GANs</span>
-          <span>CLIP</span><span>BERTopic</span>
-          <span>Transformers</span><span>YOLO</span><span>Siamese networks</span>
+          <span>Python</span><span>SQL</span><span>Pandas</span><span>NumPy</span><span>Linux</span>
+          <span>Shell Scripting</span><span>ETL</span><span>A/B Testing</span><span>Power BI</span>
         </div>
       </div>
 
       <div class="skill-card rv d2">
         <div class="skill-card-head">
-          <h3>Data &amp; analytics</h3>
-          <span class="skill-num">iv</span>
+          <h3>Machine learning &amp; deep learning</h3>
+          <span class="skill-num">iii</span>
         </div>
         <div class="skill-tags">
-          <span>Pandas</span><span>NumPy</span><span>PySpark</span>
-          <span>Matplotlib</span><span>Seaborn</span><span>Tableau</span>
-          <span>Power BI</span><span>A/B Testing</span><span>ETL</span>
-          <span>Time series</span><span>Bayesian inference</span>
-          <span>Feature engineering</span><span>Hypothesis testing</span>
+          <span>Scikit-learn</span><span>XGBoost</span><span>PyTorch</span><span>NLP</span><span>Computer Vision</span>
+          <span>Transformers</span><span>Clustering</span><span>Feature Engineering</span><span>Statistical Analysis</span><span>Model Evaluation</span>
+          <span>Time Series</span><span>Forecasting</span>
         </div>
       </div>
 
-      <div class="skill-card rv d3">
+      <div class="skill-card rv d3" style="grid-column:1/-1">
         <div class="skill-card-head">
-          <h3>Engineering &amp; MLOps</h3>
-          <span class="skill-num">v</span>
+          <h3>Cloud &amp; MLOps</h3>
+          <span class="skill-num">iv</span>
         </div>
         <div class="skill-tags">
-          <span>AWS SageMaker</span><span>AWS Bedrock</span><span>ECS Fargate</span>
-          <span>Lambda</span><span>OpenSearch</span><span>CloudWatch</span>
-          <span>Docker</span><span>Kubernetes</span><span>FastAPI</span><span>REST APIs</span>
-          <span>Django</span><span>MLflow</span><span>CI/CD</span>
-          <span>MySQL</span><span>Streamlit</span>
-          <span>Beautiful Soup</span><span>OCR</span><span>System design</span>
+          <span>AWS SageMaker</span><span>AWS Bedrock</span><span>ECS Fargate</span><span>Lambda</span><span>EC2</span>
+          <span>S3</span><span>RDS</span><span>OpenSearch</span><span>CloudWatch</span><span>Docker</span>
+          <span>Kubernetes</span><span>GitHub Actions CI/CD</span><span>Git</span><span>FastAPI</span>
         </div>
       </div>
     </div>
@@ -1627,12 +1639,46 @@ section[style*="background:var(--bg-2)"]{
       <div class="rv">
         <span class="num">№ 06 — Correspondence</span>
         <h2>Let's <em>talk.</em></h2>
-        <p class="lede">I'm actively interviewing for <strong style="color:var(--bg);font-weight:500">full-time Data Scientist and ML Engineer roles</strong> — <strong style="color:var(--accent);font-weight:500">no visa sponsorship required</strong>. Open to relocation across the USA, available for technical interviews on short notice, and happy to walk you through any of the work above.</p>
+        <p class="lede">I'm actively interviewing for <strong style="color:var(--bg);font-weight:500">full-time AI Engineer, ML Engineer, and Data Scientist roles</strong> — <strong style="color:var(--accent);font-weight:500">no visa sponsorship required</strong>. Open to relocation across the USA, available for technical interviews on short notice, and happy to walk you through any of the work above. Send a note below and it comes straight to my inbox.</p>
 
-        <a href="mailto:emurugayathri@gmail.com" class="contact-email">
-          emurugayathri@gmail.com
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div>
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required>
+          </div>
+          <div>
+            <label for="cf-email">Your email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required>
+          </div>
+          <div>
+            <label for="cf-company">Company</label>
+            <input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Company or team">
+          </div>
+          <div>
+            <label for="cf-type">Opportunity</label>
+            <select id="cf-type" name="opportunity">
+              <option>Full-time role</option>
+              <option>Contract / consulting</option>
+              <option>Research collaboration</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="cf-role">Role title</label>
+            <input id="cf-role" name="role" type="text" placeholder="e.g. AI Engineer, ML Engineer, Data Scientist">
+          </div>
+          <div class="full">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="message" placeholder="A few lines about the role, team, and next steps." required></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="cf-hp">Leave empty</label><input id="cf-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="full contact-form-foot">
+            <button type="submit" class="btn btn-primary" id="cf-submit"><span>Send message</span> <i class="fa-solid fa-paper-plane" style="font-size:12px"></i></button>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <p class="contact-email-sm">Prefer email? <a href="mailto:emurugayathri@gmail.com">emurugayathri@gmail.com</a></p>
       </div>
 
       <div class="contact-actions rv d1">
@@ -1792,6 +1838,53 @@ document.querySelectorAll('.rv').forEach(function(el){ ob.observe(el); });
   });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+
+/* ─── CONTACT FORM ─── */
+(function(){
+  var form = document.getElementById('contact-form');
+  if(!form) return;
+  var btn = document.getElementById('cf-submit');
+  var status = document.getElementById('cf-status');
+  // Static hosting (GitHub Pages + Vercel) has no backend, so the form posts to
+  // FormSubmit, which relays the message to this inbox. If it is down or not yet
+  // activated, we fall back to a prefilled mailto so no recruiter message is lost.
+  var ENDPOINT = 'https://formsubmit.co/ajax/emurugayathri@gmail.com';
+
+  function val(n){ return (form.elements[n] && form.elements[n].value || '').trim(); }
+  function mailtoFallback(){
+    var body = 'Name: '+val('name')+'\nEmail: '+val('email')+'\nCompany: '+val('company')+
+               '\nOpportunity: '+val('opportunity')+'\nRole: '+val('role')+'\n\n'+val('message');
+    return 'mailto:emurugayathri@gmail.com?subject='+encodeURIComponent('Opportunity: '+(val('role')||val('opportunity'))+' — '+val('name'))+
+           '&body='+encodeURIComponent(body);
+  }
+  function setStatus(msg, cls){ status.className = 'form-status '+(cls||''); status.innerHTML = msg; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(val('_honey')) return; // bots fill the hidden field; humans never see it
+    if(!val('name') || !val('message') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){
+      setStatus('Please add your name, a valid email, and a short message.', 'err'); return;
+    }
+    btn.disabled = true; setStatus('Sending…');
+    fetch(ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        name: val('name'), email: val('email'), company: val('company'),
+        opportunity: val('opportunity'), role: val('role'), message: val('message'),
+        _subject: 'Portfolio: '+(val('role')||val('opportunity'))+' — '+val('name'),
+        _template: 'table'
+      })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if(d && String(d.success) === 'true'){
+        form.reset();
+        setStatus('Thanks — your message is in my inbox. I\'ll get back to you soon.', 'ok');
+      } else { throw new Error('not sent'); }
+    }).catch(function(){
+      setStatus('Couldn\'t send from here. <a href="'+mailtoFallback()+'">Open it in your email app</a> instead.', 'err');
+    }).finally(function(){ btn.disabled = false; });
   });
 })();
 </script>
